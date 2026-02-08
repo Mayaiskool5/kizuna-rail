@@ -26,4 +26,19 @@ const yenToUsd = (yen) => {
     return yen * exchangeRate;
 };
 
-export { generateConfirmationCode, kmToMiles, yenToUsd };
+const getMonthAbrev = (monthData) => {
+    const monthNames = [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+    ];
+
+    if (Array.isArray(monthData)) {
+        return monthData
+            .map(m => monthNames[m - 1]) // Subtract 1 because arrays are 0-indexed
+            .join(", ");
+    }
+    return monthNames[monthData - 1] || "";
+}
+
+
+export { generateConfirmationCode, kmToMiles, yenToUsd, getMonthAbrev };

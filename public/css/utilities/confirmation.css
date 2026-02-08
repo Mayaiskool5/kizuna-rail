@@ -417,3 +417,37 @@ article.confirmation-page {
         }
     }
 }
+
+@media print {
+    /* Hide non-essential UI elements */
+    nav, .btn, .print-button, footer, .filters-container {
+        display: none !important;
+    }
+
+    /* Reset layout for paper */
+    body, .main-content {
+        background: white;
+        color: black;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+    }
+
+    /* Force confirmation details to span the page */
+    .confirmation-container {
+        width: 100%;
+        border: none;
+        box-shadow: none;
+    }
+
+    /* Prevent content from splitting across pages */
+    .ticket-details {
+        page-break-inside: avoid;
+    }
+
+    /* Standardize typography for legibility */
+    h1, h2, p {
+        orphans: 3;
+        widows: 3;
+    }
+}
