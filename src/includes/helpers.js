@@ -31,14 +31,13 @@ const getMonthAbrev = (monthData) => {
         "Jan", "Feb", "Mar", "Apr", "May", "Jun",
         "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
     ];
-
     if (Array.isArray(monthData)) {
         return monthData
-            .map(m => monthNames[m - 1]) // Subtract 1 because arrays are 0-indexed
+            .map(m => monthNames[m - 1]) 
             .join(", ");
     }
     return monthNames[monthData - 1] || "";
-}
+};
 
 
 export { generateConfirmationCode, kmToMiles, yenToUsd, getMonthAbrev };
