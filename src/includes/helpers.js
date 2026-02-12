@@ -26,17 +26,13 @@ const yenToUsd = (yen) => {
     return yen * exchangeRate;
 };
 
-const getMonthAbrev = (monthData) => {
+const getMonthAbrev = (monthNum) => {
     const monthNames = [
         "Jan", "Feb", "Mar", "Apr", "May", "Jun",
         "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
     ];
-    if (Array.isArray(monthData)) {
-        return monthData
-            .map(m => monthNames[m - 1]) 
-            .join(", ");
-    }
-    return monthNames[monthData - 1] || "";
+
+    return monthNames[monthNum - 1] || "Invalid Month";
 };
 
 

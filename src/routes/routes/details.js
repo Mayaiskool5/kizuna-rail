@@ -20,3 +20,19 @@ export default async (req, res) => {
         }
     });
 };
+
+export const getDetails = async (req, res) => {
+  const details = await fetchDetails(req.params.id); // Assume this creates your details object
+
+  // 1. Pull out operatingMonths (e.g., [1, 2, 3])
+  const { operatingMonths } = details;
+
+  // 2. Create new array of abbreviations (e.g., ["Jan", "Feb", "Mar"])
+  const operatingMonthsAbbr = operatingMonths.map(getMonthAbbreviation);
+
+  // 3. Pass the new variable to the view
+  res.render('details', { 
+    details, 
+    operatingMonthsAbbr // New variable for the view
+  });
+};
